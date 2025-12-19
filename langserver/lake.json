@@ -1,0 +1,16 @@
+{
+  "name": "lake",
+  "languageId": "lean",
+  "command": [
+    "lake",
+    "serve"
+  ],
+  "settings": {},
+  "initialization_options": {
+    "capabilities": {
+      "workspace": {
+        "applyEdit": true
+      }
+    }
+  }
+}

@@ -659,6 +659,7 @@ If nil, lsp-bridge would try to detect by default."
     (perl-mode .                                                                 "perl-language-server")
     (futhark-mode .                                                              "futhark-lsp")
     (conf-toml-mode .                                                            "taplo")
+    (lean4-mode .                                                                "lake")
     )
   "The lang server rule for file mode."
   :type 'cons)
@@ -795,6 +796,7 @@ If nil, lsp-bridge would try to detect by default."
     futhark-mode-hook
     conf-toml-mode-hook
     fish-mode-hook
+    lean4-mode-hook
     )
   "The default mode hook to enable lsp-bridge."
   :type '(repeat variable))
@@ -931,6 +933,7 @@ you can customize `lsp-bridge-get-workspace-folder' to return workspace folder p
     (bash-mode .          "\$\{")
     (bash-ts-mode .       "\$\{")
     (fish-mode .          "\$\{")
+    (lean4-mode .         "\$\{")
     (typst-ts-mode .      "\$\{")
     (typst--base-mode .   "\$\{")
     (typst--code-mode .   "\$\{")
@@ -2168,10 +2171,10 @@ Off by default."
 (defun lsp-bridge-find-def-fallback (position)
   (if (not (= (length lsp-bridge-peek-ace-list) 0))
       (progn
-	    (if (nth 0 lsp-bridge-peek-ace-list)
-	        (kill-buffer (nth 0 lsp-bridge-peek-ace-list)))
-	    (switch-to-buffer (nth 2 lsp-bridge-peek-ace-list))
-	    (goto-char (nth 1 lsp-bridge-peek-ace-list))))
+	(if (nth 0 lsp-bridge-peek-ace-list)
+	    (kill-buffer (nth 0 lsp-bridge-peek-ace-list)))
+	(switch-to-buffer (nth 2 lsp-bridge-peek-ace-list))
+	(goto-char (nth 1 lsp-bridge-peek-ace-list))))
   (message "[LSP-Bridge] No definition found.")
   (if (functionp lsp-bridge-find-def-fallback-function)
       (funcall lsp-bridge-find-def-fallback-function position)))
